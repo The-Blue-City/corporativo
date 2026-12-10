@@ -271,6 +271,9 @@
   .case-status.next { background:rgba(255,255,255,0.2); color:white; }
   .case-status.future { background:rgba(40,88,160,0.1); color:var(--blue); }
   .case-card-body { padding:20px 26px; }
+  .case-video-btn { display:inline-flex; align-items:center; gap:9px; flex-shrink:0; background:rgba(255,255,255,0.14); color:#ffffff; border:1px solid rgba(255,255,255,0.75); font-size:13px; font-weight:700; padding:10px 18px; border-radius:8px; text-decoration:none; transition:all 0.2s; }
+  .case-video-btn::before { content:"\25B6"; font-size:10px; }
+  .case-video-btn:hover { background:rgba(255,255,255,0.24); border-color:#ffffff; transform:translateY(-1px); }
   .case-stat { display:flex; flex-direction:column; gap:3px; }
   .case-stat-value { font-size:16px; font-weight:800; color:var(--dark); }
   .case-stat-label { font-size:10.5px; color:var(--muted); font-weight:700; letter-spacing:0.5px; text-transform:uppercase; }
@@ -454,6 +457,11 @@
   .cert-conheca-btn::after { content:"\2192"; }
   .hero-cta { display:inline-flex; align-self:flex-start; align-items:center; gap:10px; margin-top:32px; background:linear-gradient(180deg,#f6e7a6 0%,#e2c062 55%,#c9a033 100%); color:#3d2c05; border:1px solid #a87e1e; font-size:14px; font-weight:700; padding:14px 26px; border-radius:8px; text-decoration:none; transition:all 0.2s; box-shadow:0 4px 16px rgba(120,85,10,0.35), inset 0 1px 0 rgba(255,255,255,0.5); }
   .hero-cta::after { content:"\2192"; }
+  .hero-ctas { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:32px; }
+  .hero-ctas .hero-cta { margin-top:0; }
+  .hero-cta-video { display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,0.12); color:#ffffff; border:1px solid rgba(255,255,255,0.75); font-size:14px; font-weight:700; padding:14px 26px; border-radius:8px; text-decoration:none; transition:all 0.2s; }
+  .hero-cta-video::before { content:"\25B6"; font-size:11px; }
+  .hero-cta-video:hover { background:rgba(255,255,255,0.22); border-color:#ffffff; transform:translateY(-2px); }
   .hero-cta:hover { background:linear-gradient(180deg,#f9edb9 0%,#e8c96f 55%,#d4ab3c 100%); transform:translateY(-2px); box-shadow:0 8px 22px rgba(120,85,10,0.45), inset 0 1px 0 rgba(255,255,255,0.6); }
   .map-cta { display:flex; align-items:center; gap:24px; margin-top:28px; padding:28px 32px; border-radius:16px; text-decoration:none; color:#ffffff; background:linear-gradient(to bottom right,#1d4789 0%,#295b9c 35%,#468182 70%,#7fc596 100%); box-shadow:0 4px 18px rgba(40,88,160,0.18); transition:all 0.25s; }
   .map-cta:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(40,88,160,0.28); }
@@ -543,7 +551,10 @@
       <div class="hero-text">
         <h1 class="hero-title" data-i18n-html="hero.title">Educação, cultura<br>e tecnologia pela<br>regeneração do planeta</h1>
         <p class="hero-desc" data-i18n="hero.desc">Um modelo de experiência cultural híbrida – jogo educativo digital e exposição física – desenhado para ser realizado em diferentes cidades, conectando universidades, artistas, comunidades e a luta pela regeneração.</p>
-        <a class="hero-cta" href="https://brasil.thebluecity.app" target="_blank" rel="noopener" data-i18n="hero.cta">Conheça a plataforma</a>
+        <div class="hero-ctas">
+          <a class="hero-cta" href="https://brasil.thebluecity.app" target="_blank" rel="noopener" data-i18n="hero.cta">Conheça a plataforma</a>
+          <a class="hero-cta-video" href="https://youtu.be/LKg_uPttMws" target="_blank" rel="noopener" data-i18n="hero.video">Veja o vídeo</a>
+        </div>
       </div>
       <div class="hero-map">
         <svg viewBox="0 0 1911.1 1854.6" xmlns="http://www.w3.org/2000/svg" aria-label="Globo terrestre com pontos representando cidades brasileiras">
@@ -1230,6 +1241,7 @@
             <span class="case-status live" data-i18n="casos.palmas.status">● Em produção</span>
           </div>
         </div>
+        <a class="case-video-btn" href="https://youtu.be/ijuOLt-Mv28" target="_blank" rel="noopener" data-i18n="casos.palmas.video">Veja o caso Palmas</a>
       </div>
       <div class="case-card-body">
         <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;" data-i18n-html="casos.palmas.p">Primeira realização do modelo, em parceria com a Sotreq – distribuidora Caterpillar com operação consolidada na capital tocantinense. O tema-eixo escolhido foi a <strong style="color:var(--dark);">Redução de Emissões de Gases de Efeito Estufa</strong>.</p>
@@ -1244,7 +1256,7 @@
             <div class="case-stat-label" data-i18n="casos.palmas.l2">Patrocinador</div>
           </div>
           <div class="case-stat">
-            <div class="case-stat-value" style="color:var(--green);" data-i18n="casos.palmas.v3">Redução de Gases</div>
+            <div class="case-stat-value" style="color:var(--green);" data-i18n="casos.palmas.v3">Redução de Gases de Efeito Estufa</div>
             <div class="case-stat-label" data-i18n="casos.palmas.l3">Tema-eixo</div>
           </div>
           <div class="case-stat">
@@ -1449,6 +1461,7 @@
       'hero.title': 'Educação, cultura<br>e tecnologia pela<br>regeneração do planeta',
       'hero.desc': 'Um modelo de experiência cultural híbrida – jogo educativo digital e exposição física – desenhado para ser realizado em diferentes cidades, conectando universidades, artistas, comunidades e a luta pela regeneração.',
       'hero.cta': 'Conheça a plataforma',
+      'hero.video': 'Veja o vídeo',
       'hero.stat1.t': 'Jogo digital',
       'hero.stat1.d': 'Missões temáticas jogadas pelos estudantes na plataforma',
       'hero.stat2.t': 'Certificação verificável',
@@ -1665,11 +1678,12 @@
       'casos.title': 'Casos da Missão Cidade Azul',
       'casos.lead': 'O modelo já tem realizações concretas em Palmas e Manaus, e está aberto a novas parcerias para expandir o programa a outros territórios brasileiros.',
       'casos.palmas.status': '● Em produção',
+      'casos.palmas.video': 'Veja o caso Palmas',
       'casos.palmas.sub': 'Missão Termômetro Zero · Patrocínio Sotreq',
       'casos.palmas.p': 'Primeira realização do modelo, em parceria com a Sotreq – distribuidora Caterpillar com operação consolidada na capital tocantinense. O tema-eixo escolhido foi a <strong style="color:var(--dark);">Redução de Emissões de Gases de Efeito Estufa</strong>.',
       'casos.palmas.l1': 'Cidade',
       'casos.palmas.l2': 'Patrocinador',
-      'casos.palmas.v3': 'Redução de Gases',
+      'casos.palmas.v3': 'Redução de Gases de Efeito Estufa',
       'casos.palmas.l3': 'Tema-eixo',
       'casos.palmas.v4': 'Mar-Dez',
       'casos.manaus.status': '● Captado',
@@ -1763,6 +1777,7 @@
       'hero.title': 'Educación, cultura<br>y tecnología por la<br>regeneración del planeta',
       'hero.desc': 'Un modelo de experiencia cultural híbrida – juego educativo digital y exposición física – diseñado para ser realizado en distintas ciudades, conectando universidades, artistas, comunidades y la lucha por la regeneración.',
       'hero.cta': 'Conozca la plataforma',
+      'hero.video': 'Vea el video',
       'hero.stat1.t': 'Juego digital',
       'hero.stat1.d': 'Misiones temáticas jugadas por los estudiantes en la plataforma',
       'hero.stat2.t': 'Certificación verificable',
@@ -1979,11 +1994,12 @@
       'casos.title': 'Casos de Misión Ciudad Azul',
       'casos.lead': 'El modelo ya tiene realizaciones concretas en Palmas y Manaus, y está abierto a nuevas alianzas para expandir el programa a otros territorios brasileños.',
       'casos.palmas.status': '● En producción',
+      'casos.palmas.video': 'Vea el caso Palmas',
       'casos.palmas.sub': 'Misión Termómetro Cero · Patrocinio Sotreq',
       'casos.palmas.p': 'Primera realización del modelo, en alianza con Sotreq – distribuidora Caterpillar con operación consolidada en la capital del estado de Tocantins. El tema-eje elegido fue la <strong style="color:var(--dark);">Reducción de Emisiones de Gases de Efecto Invernadero</strong>.',
       'casos.palmas.l1': 'Ciudad',
       'casos.palmas.l2': 'Patrocinador',
-      'casos.palmas.v3': 'Reducción de Gases',
+      'casos.palmas.v3': 'Reducción de Gases de Efecto Invernadero',
       'casos.palmas.l3': 'Tema-eje',
       'casos.palmas.v4': 'Mar-Dic',
       'casos.manaus.status': '● Recursos captados',
@@ -2077,6 +2093,7 @@
       'hero.title': 'Education, culture<br>and technology for<br>planetary regeneration',
       'hero.desc': 'A hybrid cultural experience model – digital educational game and physical exhibition – designed to be realized in different cities, connecting universities, artists, communities and the struggle for regeneration.',
       'hero.cta': 'Explore the platform',
+      'hero.video': 'Watch the video',
       'hero.stat1.t': 'Digital game',
       'hero.stat1.d': 'Themed missions played by students on the platform',
       'hero.stat2.t': 'Verifiable certification',
@@ -2293,11 +2310,12 @@
       'casos.title': 'Blue City Mission cases',
       'casos.lead': 'The model already has concrete realizations in Palmas and Manaus, and is open to new partnerships to expand the program to other Brazilian territories.',
       'casos.palmas.status': '● In production',
+      'casos.palmas.video': 'Watch the Palmas case',
       'casos.palmas.sub': 'Zero Thermometer Mission · Sotreq sponsorship',
       'casos.palmas.p': 'First realization of the model, in partnership with Sotreq – Caterpillar dealer with consolidated operations in the capital of Tocantins. The chosen core theme is <strong style="color:var(--dark);">Greenhouse Gas Emissions Reduction</strong>.',
       'casos.palmas.l1': 'City',
       'casos.palmas.l2': 'Sponsor',
-      'casos.palmas.v3': 'GHG Reduction',
+      'casos.palmas.v3': 'Greenhouse Gas Reduction',
       'casos.palmas.l3': 'Core theme',
       'casos.palmas.v4': 'Mar-Dec',
       'casos.manaus.status': '● Funded',
