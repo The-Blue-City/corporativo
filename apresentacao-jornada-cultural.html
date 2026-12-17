@@ -487,6 +487,13 @@
   @media (max-width:1160px) { .topbar-brand-sub { display:none; } }
   /* Título do hero sempre em 3 linhas: escala com a largura da coluna e não quebra além dos <br> */
   .hero .hero-title { max-width:none; white-space:nowrap; font-size:min(58px, 7.5cqw); }
+  /* ── Vídeo dentro da página (modal) */
+  .video-modal { position:fixed; inset:0; z-index:1000; background:rgba(10,18,32,0.88); display:none; align-items:center; justify-content:center; padding:24px; }
+  .video-modal.open { display:flex; }
+  .video-modal-box { position:relative; width:min(1100px,100%); aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+  .video-modal-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-modal-close { position:absolute; top:18px; right:22px; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,0.6); background:rgba(255,255,255,0.12); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+  .video-modal-close:hover { background:rgba(255,255,255,0.25); }
 </style>
 </head>
 <body>
@@ -635,8 +642,8 @@
 <section id="sobre">
   <div class="container">
     <div class="eyebrow" data-i18n="sobre.eyebrow">01 · O Projeto</div>
-    <h2 class="section-title" data-i18n="sobre.title">Missão Cidade Azul</h2>
-    <p class="section-lead" data-i18n="sobre.lead">Uma jornada educativa, tecnológica e cultural que conecta educação ambiental, narrativa, tecnologia e arte, transformando a universidade em laboratório de regeneração.</p>
+    <h2 class="section-title" data-i18n="sobre.title">The Blue City</h2>
+    <p class="section-lead" data-i18n="sobre.lead">Uma jornada educativa, tecnológica e cultural que conecta educação ambiental, tecnologia e arte, ativando o empreendedorismo universitário.</p>
 
     <div class="grid-3" style="margin-bottom:32px;">
       <div class="feature-card">
@@ -1041,16 +1048,6 @@
               <span class="benefit-tag" data-i18n="cert.e2.tag">Conformidade e segurança</span>
             </div>
             <div class="benefit-card cert-card-escola">
-              <div class="benefit-card-head"><div class="benefit-icon">⭐</div><h3 data-i18n="cert.e3.h">Diferenciação institucional real</h3></div>
-              <p data-i18n="cert.e3.p">Entrega ao aluno uma credencial verificável, reforçando o posicionamento em inovação e empregabilidade.</p>
-              <span class="benefit-tag" data-i18n="cert.e3.tag">Inovação e empregabilidade</span>
-            </div>
-            <div class="benefit-card cert-card-escola">
-              <div class="benefit-card-head"><div class="benefit-icon">🌐</div><h3 data-i18n="cert.e4.h">Reconhecimento em rede</h3></div>
-              <p data-i18n="cert.e4.p">A credencial circula numa rede global aceita por universidades, empresas e instituições parceiras.</p>
-              <span class="benefit-tag" data-i18n="cert.e4.tag">Rede global</span>
-            </div>
-            <div class="benefit-card cert-card-escola">
               <div class="benefit-card-head"><div class="benefit-icon">📊</div><h3 data-i18n="cert.e5.h">Dados de impacto</h3></div>
               <p data-i18n="cert.e5.p">A emissão e o engajamento ficam registrados na plataforma, permitindo acompanhar resultados da jornada.</p>
               <span class="benefit-tag" data-i18n="cert.e5.tag">Métricas na plataforma</span>
@@ -1075,19 +1072,9 @@
               <span class="benefit-tag" data-i18n="cert.a1.tag">Propriedade do aluno</span>
             </div>
             <div class="benefit-card cert-card-aluno">
-              <div class="benefit-card-head"><div class="benefit-icon">🔒</div><h3 data-i18n="cert.a2.h">Impossível de falsificar</h3></div>
-              <p data-i18n="cert.a2.p">Registrado em blockchain, é selado e não pode ser editado – ao contrário de uma credencial em papel ou PDF.</p>
-              <span class="benefit-tag" data-i18n="cert.a2.tag">Segurança em blockchain</span>
-            </div>
-            <div class="benefit-card cert-card-aluno">
               <div class="benefit-card-head"><div class="benefit-icon">✅</div><h3 data-i18n="cert.a3.h">Verificável por qualquer pessoa</h3></div>
               <p data-i18n="cert.a3.p">Recrutadores, universidades e empresas confirmam a autenticidade por link único ou QR code.</p>
               <span class="benefit-tag" data-i18n="cert.a3.tag">Verificação instantânea</span>
-            </div>
-            <div class="benefit-card cert-card-aluno">
-              <div class="benefit-card-head"><div class="benefit-icon">🌍</div><h3 data-i18n="cert.a4.h">Reconhecido internacionalmente</h3></div>
-              <p data-i18n="cert.a4.p">Padrão Open Badges 3.0 (1EdTech): interoperável e lido por universidades, plataformas e empregadores em mais de 19 países.</p>
-              <span class="benefit-tag" data-i18n="cert.a4.tag">Open Badges 3.0</span>
             </div>
             <div class="benefit-card cert-card-aluno">
               <div class="benefit-card-head"><div class="benefit-icon">🔗</div><h3 data-i18n="cert.a5.h">Fácil compartilhamento no LinkedIn</h3></div>
@@ -1471,8 +1458,8 @@
       'hero.stat4.d': 'Galeria permanente que registra cada jornada na plataforma',
       // ── SOBRE
       'sobre.eyebrow': '01 · O Projeto',
-      'sobre.title': 'Missão Cidade Azul',
-      'sobre.lead': 'Uma jornada educativa, tecnológica e cultural que conecta educação ambiental, narrativa, tecnologia e arte, transformando a universidade em laboratório de regeneração.',
+      'sobre.title': 'The Blue City',
+      'sobre.lead': 'Uma jornada educativa, tecnológica e cultural que conecta educação ambiental, tecnologia e arte, ativando o empreendedorismo universitário.',
       'sobre.f1.h': 'Uma Nova Aldeia',
       'sobre.f1.p': 'A narrativa propõe a universidade como um espaço de convivência equilibrada entre desenvolvimento urbano, cultura e meio ambiente. O projeto engaja os estudantes em reflexões e práticas sobre a crise climática e seu papel na regeneração do planeta.',
       'sobre.f2.h': 'Experiência Híbrida',
@@ -1787,8 +1774,8 @@
       'hero.stat4.d': 'Galería permanente que registra cada jornada en la plataforma',
       // ── SOBRE
       'sobre.eyebrow': '01 · El Proyecto',
-      'sobre.title': 'Misión Ciudad Azul',
-      'sobre.lead': 'Una jornada educativa, tecnológica y cultural que conecta educación ambiental, narrativa, tecnología y arte, transformando la universidad en un laboratorio de regeneración.',
+      'sobre.title': 'The Blue City',
+      'sobre.lead': 'Una jornada educativa, tecnológica y cultural que conecta educación ambiental, tecnología y arte, activando el emprendimiento universitario.',
       'sobre.f1.h': 'Una Nueva Aldea',
       'sobre.f1.p': 'La narrativa propone la universidad como un espacio de convivencia equilibrada entre desarrollo urbano, cultura y medio ambiente. El proyecto involucra a los estudiantes en reflexiones y prácticas sobre la crisis climática y su papel en la regeneración del planeta.',
       'sobre.f2.h': 'Experiencia Híbrida',
@@ -2103,8 +2090,8 @@
       'hero.stat4.d': 'Permanent gallery recording every journey on the platform',
       // ── SOBRE / ABOUT
       'sobre.eyebrow': '01 · The Project',
-      'sobre.title': 'Blue City Mission',
-      'sobre.lead': 'An educational, technological and cultural journey connecting environmental education, narrative, technology and art – turning the university into a regeneration lab.',
+      'sobre.title': 'The Blue City',
+      'sobre.lead': 'An educational, technological and cultural journey connecting environmental education, technology and art – activating university entrepreneurship.',
       'sobre.f1.h': 'A New Village',
       'sobre.f1.p': 'The narrative proposes the university as a space of balanced coexistence between urban development, culture and environment. The project engages students in reflection and practice on the climate crisis and their role in regenerating the planet.',
       'sobre.f2.h': 'Hybrid Experience',
@@ -2415,17 +2402,8 @@
     btn.addEventListener('click', () => applyLang(btn.dataset.lang));
   });
 
-  // Idioma inicial: salvo > navegador > pt
+  // Idioma inicial: sempre português (ES e EN pelos botões)
   let initialLang = 'pt';
-  try {
-    const saved = localStorage.getItem('tbc-lang');
-    if (saved && I18N[saved]) initialLang = saved;
-    else {
-      const nav = (navigator.language || 'pt').toLowerCase();
-      if (nav.startsWith('es')) initialLang = 'es';
-      else if (nav.startsWith('en')) initialLang = 'en';
-    }
-  } catch(e) {}
   applyLang(initialLang);
 
   const toTop = document.getElementById('toTop');
@@ -2467,6 +2445,24 @@
       burger.setAttribute('aria-expanded', 'false');
     }));
   }
+</script>
+
+<div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-label="Vídeo">
+  <button class="video-modal-close" type="button" aria-label="Fechar">✕</button>
+  <div class="video-modal-box"><iframe id="videoModalFrame" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('videoModal'), frame=document.getElementById('videoModalFrame');
+  function ytId(url){ var m=url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m?m[1]:null; }
+  function open(id){ frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1'; modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+  function close(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); frame.src=''; document.body.style.overflow=''; }
+  document.querySelectorAll('a.hero-cta-video, a.case-video-btn').forEach(function(a){
+    a.addEventListener('click',function(e){ var id=ytId(a.getAttribute('href')||''); if(!id) return; e.preventDefault(); open(id); });
+  });
+  modal.addEventListener('click',function(e){ if(e.target===modal || e.target.classList.contains('video-modal-close')) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && modal.classList.contains('open')) close(); });
+})();
 </script>
 </body>
 </html>
